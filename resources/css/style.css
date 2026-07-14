@@ -1,0 +1,419 @@
+:root {
+    --bg-dark-main: #060814;
+    --bg-card-dark: #0b0f26;
+    --border-color: #171d3d;
+    --purple-glow: #633bf3;
+    --purple-glow-bright: #7a56ff;
+    --text-main: #ffffff;
+    --text-muted: #6e759f;
+    --input-bg: #0d1231;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark-main);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Parent container splitting visual sidebar & form area layout */
+.auth-wrapper {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* Left Sidebar UI */
+.auth-sidebar {
+    flex: 1.1;
+    background: radial-gradient(circle at top left, #14123a 0%, var(--bg-dark-main) 70%);
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    border-right: 1px solid var(--border-color);
+}
+
+@media (max-width: 1024px) {
+    .auth-sidebar { display: none; }
+}
+
+.brand-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-logo {
+    background: var(--purple-glow);
+    padding: 8px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.brand-header h3 {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.brand-header p {
+    font-size: 10px;
+    color: var(--text-muted);
+}
+
+.sidebar-main-content {
+    margin: auto 0;
+    max-width: 520px;
+}
+
+.sidebar-main-content .badge {
+    background: rgba(99, 59, 243, 0.15);
+    border: 1px solid rgba(99, 59, 243, 0.3);
+    color: #a38cff;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 20px;
+}
+
+.sidebar-main-content h1 {
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.purple-gradient-text {
+    background: linear-gradient(135deg, #a38cff 0%, #633bf3 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.sidebar-description {
+    color: var(--text-muted);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* Stylized placeholder matching the graphic layout map spacing */
+.visual-mockup-placeholder {
+    margin-top: 35px;
+    height: 240px;
+    border-radius: 16px;
+    background: linear-gradient(180deg, rgba(11, 15, 38, 0.6) 0%, rgba(6, 8, 20, 0.8) 100%);
+    border: 1px solid var(--border-color);
+    position: relative;
+}
+
+.truck-glow-effect {
+    position: absolute;
+    bottom: -20px;
+    left: 20px;
+    width: 80%;
+    height: 100px;
+    background: var(--purple-glow);
+    filter: blur(80px);
+    opacity: 0.3;
+}
+
+.sidebar-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1br);
+    gap: 15px;
+    border-top: 1px solid var(--border-color);
+    padding-top: 25px;
+}
+
+.feature-item {
+    background: rgba(11, 15, 38, 0.4);
+    border: 1px solid rgba(23, 29, 61, 0.5);
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.feature-icon {
+    color: var(--purple-glow-bright);
+    margin-bottom: 8px;
+}
+
+.feature-item h4 {
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+.feature-item p {
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+.trust-text {
+    font-size: 12px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Right Side Registration Form Panel Layout */
+.auth-form-container {
+    flex: 1;
+    background-color: var(--bg-dark-main);
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.top-nav-redirect {
+    position: absolute;
+    top: 40px;
+    right: 40px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.btn-signin-outline {
+    border: 1px solid var(--border-color);
+    padding: 8px 20px;
+    border-radius: 8px;
+    color: var(--text-main);
+    text-decoration: none;
+    transition: background 0.2s;
+    background: rgba(23, 29, 61, 0.3);
+}
+
+.btn-signin-outline:hover {
+    background: var(--border-color);
+}
+
+.form-card-wrapper {
+    width: 100%;
+    max-width: 580px;
+    background: var(--bg-card-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.user-avatar-icon {
+    width: 60px;
+    height: 60px;
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px auto;
+    color: var(--purple-glow-bright);
+    background: rgba(99, 59, 243, 0.05);
+}
+
+.form-title {
+    text-align: center;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.form-subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+/* Form structure row styling rules */
+.form-row {
+    display: flex;
+    gap: 16px;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon {
+    position: absolute;
+    left: 14px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+}
+
+.input-action-toggle {
+    position: absolute;
+    right: 14px;
+    color: var(--text-muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+.input-wrapper input,
+.input-wrapper select {
+    width: 100%;
+    background-color: var(--input-bg);
+    border: 1px solid var(--border-color);
+    padding: 13px 16px 13px 42px;
+    border-radius: 10px;
+    color: var(--text-main);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    appearance: none; /* For standard dynamic select overrides */
+}
+
+.input-wrapper input:focus,
+.input-wrapper select:focus {
+    border-color: var(--purple-glow-bright);
+    box-shadow: 0 0 0 3px rgba(99, 59, 243, 0.25);
+}
+
+/* Terms Box */
+.terms-card {
+    background: rgba(23, 29, 61, 0.3);
+    border: 1px solid var(--border-color);
+    padding: 15px;
+    border-radius: 10px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.terms-icon {
+    color: var(--purple-glow-bright);
+}
+
+.terms-card p {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+.terms-card a {
+    color: var(--purple-glow-bright);
+    text-decoration: none;
+}
+
+/* CTA Primary Button Layout styling */
+.btn-submit-primary {
+    width: 100%;
+    background: linear-gradient(90deg, var(--purple-glow) 0%, #7c4dff 100%);
+    color: white;
+    border: none;
+    padding: 15px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    box-shadow: 0 8px 24px rgba(99, 59, 243, 0.35);
+}
+
+.btn-submit-primary:hover {
+    opacity: 0.95;
+}
+
+/* Third-party Sign In Elements */
+.oauth-divider {
+    text-align: center;
+    position: relative;
+    margin: 25px 0;
+}
+
+.oauth-divider::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 100%;
+    height: 1px;
+    background: var(--border-color);
+    z-index: 1;
+}
+
+.oauth-divider span {
+    background: var(--bg-card-dark);
+    padding: 0 15px;
+    font-size: 12px;
+    color: var(--text-muted);
+    position: relative;
+    z-index: 2;
+}
+
+.oauth-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.btn-oauth {
+    background: rgba(23, 29, 61, 0.3);
+    border: 1px solid var(--border-color);
+    padding: 12px;
+    border-radius: 10px;
+    color: var(--text-main);
+    font-size: 13px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-oauth:hover {
+    background: var(--border-color);
+}
